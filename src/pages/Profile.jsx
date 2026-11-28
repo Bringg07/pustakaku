@@ -1,6 +1,10 @@
+import { useState } from 'react'
 import PageHeader from '../components/PageHeader'
 
 const techStack = ['React', 'Vite', 'React Router', 'Tailwind CSS', 'PWA', 'Express.js', 'Supabase']
+
+// Judul Tugas Akhir yang tampil pada dialog identitas di halaman Profile.
+const THESIS_TITLE = 'PustakaKu: Katalog Buku Mini Berbasis Progressive Web App'
 
 function Row({ label, value }) {
   return (
@@ -12,6 +16,8 @@ function Row({ label, value }) {
 }
 
 export default function Profile() {
+  const [showIdentity, setShowIdentity] = useState(false)
+
   return (
     <div>
       <PageHeader title="Profile" subtitle="Tentang aplikasi dan pembuat" />
@@ -67,8 +73,63 @@ export default function Profile() {
           >
             github.com/Bringg07
           </a>
+          <button
+            type="button"
+            onClick={() => setShowIdentity(true)}
+            className="mt-2 w-full rounded-lg border border-indigo-200 bg-indigo-50 py-2.5 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-100"
+          >
+            Lihat Identitas & Judul Tugas Akhir
+          </button>
         </section>
       </div>
+
+      {showIdentity && (
+        <div
+          className="fixed inset-0 z-30 flex items-center justify-center bg-slate-900/60 px-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="identity-dialog-title"
+          onClick={() => setShowIdentity(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-slate-100 bg-white p-5 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2 id="identity-dialog-title" className="text-lg font-bold text-slate-900">
+                  Identitas Mahasiswa
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">Tugas Akhir Praktikum PPB 2026</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowIdentity(false)}
+                aria-label="Tutup dialog"
+                className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <dl className="mt-4 divide-y divide-slate-100">
+              <Row label="Nama" value="Dafa Briangga Agdyananta" />
+              <Row label="NIM" value="21120124140112" />
+              <Row label="Judul Tugas Akhir" value={THESIS_TITLE} />
+            </dl>
+
+            <button
+              type="button"
+              onClick={() => setShowIdentity(false)}
+              className="mt-4 w-full rounded-lg bg-slate-900 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

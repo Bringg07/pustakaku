@@ -3,14 +3,14 @@ import { NavLink } from 'react-router-dom'
 const icons = {
   home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z',
   book: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5',
-  tag: 'M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Zm5-5.5h.01',
+  compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm4.24-14.24-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0',
 }
 
 const items = [
   { to: '/', label: 'Home', icon: 'home', end: true },
   { to: '/buku', label: 'Buku', icon: 'book' },
-  { to: '/kategori', label: 'Kategori', icon: 'tag' },
+  { to: '/kategori', label: 'Jelajahi', icon: 'compass' },
   { to: '/profile', label: 'Profile', icon: 'user' },
 ]
 
